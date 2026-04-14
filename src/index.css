@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0a0a0f;
+    color: white;
+    font-family: 'Inter', system-ui, sans-serif;
+    touch-action: none;
+    user-select: none;
+  }
+}
+
+@layer components {
+  .racing-font {
+    font-family: 'Orbitron', sans-serif;
+  }
+  
+  .btn-primary {
+    @apply px-8 py-4 bg-racing-accent text-white font-bold rounded-lg
+           shadow-lg shadow-racing-accent/30 transition-all duration-200
+           hover:shadow-xl hover:shadow-racing-accent/40 
+           active:scale-95 active:translate-y-1;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  
+  .btn-secondary {
+    @apply px-8 py-4 bg-racing-panel text-white font-bold rounded-lg
+           border border-white/20 transition-all duration-200
+           hover:bg-white/10 active:scale-95;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  
+  .panel-glass {
+    @apply bg-racing-panel/80 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+  
+  .stat-bar {
+    @apply h-2 bg-white/20 rounded-full overflow-hidden;
+  }
+  
+  .stat-bar-fill {
+    @apply h-full bg-gradient-to-r from-racing-accent to-racing-accent2 transition-all duration-500;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  }
+  
+  .neon-glow {
+    box-shadow: 0 0 20px rgba(255, 45, 45, 0.5),
+                0 0 40px rgba(255, 45, 45, 0.3),
+                0 0 60px rgba(255, 45, 45, 0.1);
+  }
+  
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Speedometer styles */
+.speedometer {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.speedometer-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 8;
+}
+
+.speedometer-progress {
+  fill: none;
+  stroke: url(#speedGradient);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+/* Nitro bar */
+.nitro-bar {
+  @apply h-4 rounded-full overflow-hidden;
+  background: linear-gradient(90deg, #ff00ff, #ff6600);
+}
+
+.nitro-bar-fill {
+  @apply h-full transition-all duration-100;
+  background: linear-gradient(90deg, #00ffff, #0066ff);
+  box-shadow: 0 0 20px #00ffff;
+}
+
+/* Touch controls overlay */
+.touch-control-zone {
+  @apply absolute inset-0 pointer-events-auto;
+  touch-action: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Animation keyframes */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 45, 45, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 45, 45, 0.8);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+/* Responsive adjustments for small screens */
+@media (max-height: 600px) {
+  .safe-area-top {
+    padding-top: 4px;
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: 4px;
+  }
+}
+
+/* Ensure buttons don't overflow on very small screens */
+@media (max-width: 360px) {
+  .racing-font {
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Landscape phone optimization */
+@media (max-height: 500px) and (orientation: landscape) {
+  .landscape-only {
+    display: none !important;
+  }
+  
+  .game-container {
+    display: block !important;
+  }
+}
+
+/* Prevent horizontal overflow */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Ensure all buttons are clickable */
+button, [role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Fix for iOS Safari 100vh issue */
+@supports (-webkit-touch-callout: none) {
+  .h-full, .h-screen {
+    height: -webkit-fill-available;
+  }
+}

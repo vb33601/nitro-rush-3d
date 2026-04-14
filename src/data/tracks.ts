@@ -1,0 +1,111 @@
+import type { Track } from '../types'
+
+export const tracks: Track[] = [
+  {
+    id: 'city-1',
+    name: 'Neon District',
+    type: 'city',
+    description: 'Race through the illuminated streets of a futuristic metropolis',
+    laps: 3,
+    length: 4200,
+    difficulty: 'easy',
+    unlocked: true,
+  },
+  {
+    id: 'coastal-1',
+    name: 'Sunset Boulevard',
+    type: 'coastal',
+    description: 'Coastal highway with stunning ocean views',
+    laps: 3,
+    length: 3800,
+    difficulty: 'easy',
+    unlocked: true,
+  },
+  {
+    id: 'mountain-1',
+    name: 'Alpine Pass',
+    type: 'mountain',
+    description: 'Winding mountain roads with dangerous cliffs',
+    laps: 3,
+    length: 4500,
+    difficulty: 'medium',
+    unlocked: true,
+  },
+  {
+    id: 'desert-1',
+    name: 'Dust Bowl',
+    type: 'desert',
+    description: 'High-speed desert run with long straights',
+    laps: 3,
+    length: 5200,
+    difficulty: 'medium',
+    unlocked: false,
+  },
+  {
+    id: 'neon-1',
+    name: 'Cyber Circuit',
+    type: 'neon',
+    description: 'Virtual reality track with glowing obstacles',
+    laps: 3,
+    length: 3600,
+    difficulty: 'medium',
+    unlocked: false,
+  },
+  {
+    id: 'city-2',
+    name: 'Metro Mayhem',
+    type: 'city',
+    description: 'Dense urban racing with tight corners',
+    laps: 3,
+    length: 3400,
+    difficulty: 'hard',
+    unlocked: false,
+  },
+  {
+    id: 'snow-1',
+    name: 'Frosty Peaks',
+    type: 'snow',
+    description: 'Icy mountain roads requiring expert handling',
+    laps: 3,
+    length: 4800,
+    difficulty: 'hard',
+    unlocked: false,
+  },
+  {
+    id: 'desert-2',
+    name: 'Oasis Run',
+    type: 'desert',
+    description: 'Treacherous desert canyon at sunset',
+    laps: 2,
+    length: 6200,
+    difficulty: 'extreme',
+    unlocked: false,
+  },
+  {
+    id: 'neon-2',
+    name: 'Quantum Loop',
+    type: 'neon',
+    description: 'Zero-gravity sections and teleport gates',
+    laps: 3,
+    length: 4000,
+    difficulty: 'extreme',
+    unlocked: false,
+  },
+  {
+    id: 'mountain-2',
+    name: 'Summit Challenge',
+    type: 'mountain',
+    description: 'The ultimate mountain test - icy peaks and thin air',
+    laps: 2,
+    length: 7500,
+    difficulty: 'extreme',
+    unlocked: false,
+  },
+]
+
+export const getTrackById = (id: string): Track | undefined => tracks.find(t => t.id === id)
+export const getUnlockedTracks = (progress: Record<string, boolean>): Track[] => 
+  tracks.filter(t => t.unlocked || progress[t.id])
+export const getTrackCount = () => tracks.length
+export const getTracksByDifficulty = (difficulty: string) => 
+  tracks.filter(t => t.difficulty === difficulty)
